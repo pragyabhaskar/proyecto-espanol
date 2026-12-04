@@ -2,11 +2,12 @@
 const FlashcardGame = {
 
     deck: [],
-
     currentCard: null,
 
     known: 0,
     practice: 0,
+
+    busy: false,
 
     start() {
 
@@ -14,6 +15,7 @@ const FlashcardGame = {
 
         this.known = 0;
         this.practice = 0;
+        this.busy = false;
 
         this.shuffle();
 
@@ -22,10 +24,11 @@ const FlashcardGame = {
         document.getElementById("progress-bar").style.width = "0%";
 
         this.nextCard();
+
     },
 
 
-    // Shuffle the word bank
+    // Shuffle cards randomly
 
     shuffle() {
 
@@ -41,7 +44,7 @@ const FlashcardGame = {
     },
 
 
-    // Display the next card
+    // Display a new card
 
     nextCard() {
 
@@ -54,6 +57,7 @@ const FlashcardGame = {
             this.finish();
 
             return;
+
         }
 
         this.currentCard = this.deck.pop();
@@ -69,12 +73,39 @@ const FlashcardGame = {
     },
 
 
-    // Flip card to reveal English
+    // Flip the card
 
     reveal() {
 
+        if (this.busy) return;
+
         document.getElementById("card-inner")
             .classList.add("is-flipped");
+
+    },
+
+
+    // Move to the next card
+
+    advance() {
+
+        if (this.busy) return;
+
+        this.busy = true;
+
+        const flashcard = document.getElementById("flashcard");
+
+        flashcard.classList.add("card-dealing");
+
+        setTimeout(() => {
+
+            flashcard.classList.remove("card-dealing");
+
+            this.nextCard();
+
+            this.busy = false;
+
+        }, 350);
 
     },
 
@@ -87,12 +118,12 @@ const FlashcardGame = {
 
         this.updateStats();
 
-        this.nextCard();
+        this.advance();
 
     },
 
 
-    // Mark for additional practice
+    // Mark for revision
 
     markPractice() {
 
@@ -100,7 +131,7 @@ const FlashcardGame = {
 
         this.updateStats();
 
-        this.nextCard();
+        this.advance();
 
     },
 
@@ -127,10 +158,10 @@ const FlashcardGame = {
         const completed = total - this.deck.length;
 
         document.getElementById("card-count").textContent =
-            `Card ${completed} of ${total}`;
+            `${String(completed).padStart(2, "0")} / ${total}`;
 
         document.getElementById("remaining-count").textContent =
-            `${this.deck.length} remaining`;
+            `${this.deck.length} cards left`;
 
         document.getElementById("progress-bar").style.width =
             `${(completed / total) * 100}%`;
@@ -138,20 +169,30 @@ const FlashcardGame = {
     },
 
 
-    // Finish the round
+    // Finish the deck
 
     finish() {
 
-        document.getElementById("flashcard").classList.add("hidden");
+        document.getElementById("flashcard")
+            .classList.add("hidden");
 
-        document.getElementById("progress-area").classList.add("hidden");
+        document.querySelector(".deck-info")
+            .classList.add("hidden");
+
+        document.querySelector(".progress-track")
+            .classList.add("hidden");
+
+        document.querySelector(".stats")
+            .classList.add("hidden");
 
         document.getElementById("completion-message")
             .classList.remove("hidden");
 
-        document.getElementById("completion-message")
-            .querySelector("p").textContent =
-            `You knew ${this.known} words and marked ${this.practice} for practice.`;
+        document.getElementById("final-known").textContent =
+            this.known;
+
+        document.getElementById("final-practice").textContent =
+            this.practice;
 
     }
 
