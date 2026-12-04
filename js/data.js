@@ -1,7 +1,6 @@
 
 const WORD_BANK = [
-    
-const WORD_BANK = [
+
     { spanish: "Mariposa", english: "Butterfly" },
     { spanish: "Ventana", english: "Window" },
     { spanish: "Sueño", english: "Dream" },
@@ -22,7 +21,5 @@ const WORD_BANK = [
     { spanish: "Desconocido", english: "Unknown" },
     { spanish: "Esperanza", english: "Hope" },
     { spanish: "Maravilloso", english: "Wonderful" }
-];
 
 ];
-
