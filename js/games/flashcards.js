@@ -122,6 +122,11 @@ const FlashcardGame = {
 
         document.getElementById("completion-message")
             .classList.remove("hidden");
+
+        document.getElementById("progress-bar").style.width = "100%";
+
+       document.getElementById("card-count").textContent =
+      `Card ${WORD_BANK.length} of ${WORD_BANK.length}`;
     }
 };
 
