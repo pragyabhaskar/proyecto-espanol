@@ -93,3 +93,10 @@ document.getElementById("restart-game")
 
         FlashcardGame.start();
     });
+
+// Click the active card to draw the next card
+
+document.getElementById("playing-card")
+    .addEventListener("click", () => {
+        FlashcardGame.draw();
+    });
