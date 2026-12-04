@@ -1,22 +1,23 @@
 
 const startButton = document.getElementById("start-flashcards");
-
 const exitButton = document.getElementById("exit-game");
 
 const gameSection = document.getElementById("flashcard-game");
-
 const gamesSection = document.getElementById("games");
 
 
-// Start flashcard game
+// OPEN GAME
 
 startButton.addEventListener("click", () => {
+    openGame();
+});
 
+function openGame() {
     gamesSection.classList.add("hidden");
+    gameSection.classList.remove("hidden", "finished");
 
-    gameSection.classList.remove("hidden");
-
-    resetScreen();
+    document.getElementById("completion-message")
+        .classList.add("hidden");
 
     FlashcardGame.start();
 
@@ -24,87 +25,71 @@ startButton.addEventListener("click", () => {
         behavior: "smooth",
         block: "start"
     });
+}
 
-});
 
-
-// Exit game
+// EXIT GAME
 
 exitButton.addEventListener("click", () => {
-
     gameSection.classList.add("hidden");
-
     gamesSection.classList.remove("hidden");
 
-    gamesSection.scrollIntoView({
+    gameSection.scrollIntoView({
         behavior: "smooth"
     });
-
 });
 
 
-// Reveal English answer
+// HINT
 
-document.getElementById("reveal-answer")
+document.getElementById("hint-button")
     .addEventListener("click", () => {
-
-        FlashcardGame.reveal();
-
+        FlashcardGame.toggleHint();
     });
 
 
-// Known
+// PREVIOUS AND NEXT
 
-document.getElementById("known-btn")
+document.getElementById("previous-card")
     .addEventListener("click", () => {
+        FlashcardGame.previous();
+    });
 
-        FlashcardGame.markKnown();
-
+document.getElementById("next-card")
+    .addEventListener("click", () => {
+        FlashcardGame.next();
     });
 
 
-// Needs practice
+// CLICK THE STOCK DECK TO DRAW THE NEXT CARD
 
-document.getElementById("practice-btn")
+document.getElementById("stock-pile")
     .addEventListener("click", () => {
-
-        FlashcardGame.markPractice();
-
+        FlashcardGame.draw();
     });
 
 
-// Restart
+// SORT INTO PILES
+
+document.getElementById("right-button")
+    .addEventListener("click", () => {
+        FlashcardGame.sort("known");
+    });
+
+document.getElementById("wrong-button")
+    .addEventListener("click", () => {
+        FlashcardGame.sort("practice");
+    });
+
+
+// RESTART
 
 document.getElementById("restart-game")
     .addEventListener("click", () => {
+        gameSection.classList.remove("finished");
 
-        resetScreen();
+        document.getElementById("completion-message")
+            .classList.add("hidden");
 
         FlashcardGame.start();
-
     });
-
-
-// Reset the interface
-
-function resetScreen() {
-
-    document.getElementById("flashcard")
-        .classList.remove("hidden");
-
-    document.getElementById("card-inner")
-        .classList.remove("is-flipped");
-
-    document.querySelector(".deck-info")
-        .classList.remove("hidden");
-
-    document.querySelector(".progress-track")
-        .classList.remove("hidden");
-
-    document.querySelector(".stats")
-        .classList.remove("hidden");
-
-    document.getElementById("completion-message")
-        .classList.add("hidden");
-
-}
