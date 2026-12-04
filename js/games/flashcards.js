@@ -2,23 +2,31 @@
 const FlashcardGame = {
 
     deck: [],
+
     currentCard: null,
 
     known: 0,
     practice: 0,
 
     start() {
+
         this.deck = [...WORD_BANK];
 
         this.known = 0;
         this.practice = 0;
 
         this.shuffle();
-        this.nextCard();
+
         this.updateStats();
+
+        document.getElementById("progress-bar").style.width = "0%";
+
+        this.nextCard();
     },
 
-    // Randomise the word order
+
+    // Shuffle the word bank
+
     shuffle() {
 
         for (let i = this.deck.length - 1; i > 0; i--) {
@@ -27,106 +35,124 @@ const FlashcardGame = {
 
             [this.deck[i], this.deck[j]] =
             [this.deck[j], this.deck[i]];
+
         }
+
     },
 
-    // Display next word
+
+    // Display the next card
+
     nextCard() {
 
+        const inner = document.getElementById("card-inner");
+
+        inner.classList.remove("is-flipped");
+
         if (this.deck.length === 0) {
+
             this.finish();
+
             return;
         }
 
         this.currentCard = this.deck.pop();
 
-        document.getElementById("english-word")
-            .textContent = this.currentCard.english;
+        document.getElementById("spanish-word").textContent =
+            this.currentCard.spanish;
 
-        document.getElementById("spanish-word")
-            .textContent = this.currentCard.spanish;
-
-        document.getElementById("answer-area")
-            .classList.add("hidden");
-
-        document.getElementById("rating-buttons")
-            .classList.add("hidden");
-
-        document.getElementById("reveal-answer")
-            .classList.remove("hidden");
+        document.getElementById("english-word").textContent =
+            this.currentCard.english;
 
         this.updateProgress();
+
     },
 
-    // Reveal Spanish translation
+
+    // Flip card to reveal English
+
     reveal() {
 
-        document.getElementById("answer-area")
-            .classList.remove("hidden");
+        document.getElementById("card-inner")
+            .classList.add("is-flipped");
 
-        document.getElementById("rating-buttons")
-            .classList.remove("hidden");
-
-        document.getElementById("reveal-answer")
-            .classList.add("hidden");
     },
 
-    // User knows the answer
+
+    // Mark as known
+
     markKnown() {
 
         this.known++;
+
         this.updateStats();
+
         this.nextCard();
+
     },
 
-    // User needs more practice
+
+    // Mark for additional practice
+
     markPractice() {
 
         this.practice++;
+
         this.updateStats();
+
         this.nextCard();
+
     },
+
+
+    // Update statistics
 
     updateStats() {
 
-        document.getElementById("known-count")
-            .textContent = this.known;
+        document.getElementById("known-count").textContent =
+            this.known;
 
-        document.getElementById("practice-count")
-            .textContent = this.practice;
+        document.getElementById("practice-count").textContent =
+            this.practice;
+
     },
+
+
+    // Update progress
 
     updateProgress() {
 
         const total = WORD_BANK.length;
+
         const completed = total - this.deck.length;
 
-        document.getElementById("card-count")
-            .textContent = `Card ${completed} of ${total}`;
+        document.getElementById("card-count").textContent =
+            `Card ${completed} of ${total}`;
 
-        document.getElementById("remaining-count")
-            .textContent = `${this.deck.length} remaining`;
+        document.getElementById("remaining-count").textContent =
+            `${this.deck.length} remaining`;
 
-        document.getElementById("progress-bar")
-            .style.width = `${(completed / total) * 100}%`;
+        document.getElementById("progress-bar").style.width =
+            `${(completed / total) * 100}%`;
+
     },
+
+
+    // Finish the round
 
     finish() {
 
-        document.getElementById("flashcard-game")
-            .querySelector(".flashcard")
-            .classList.add("hidden");
+        document.getElementById("flashcard").classList.add("hidden");
 
-        document.getElementById("progress-area")
-            .classList.add("hidden");
+        document.getElementById("progress-area").classList.add("hidden");
 
         document.getElementById("completion-message")
             .classList.remove("hidden");
 
-        document.getElementById("progress-bar").style.width = "100%";
+        document.getElementById("completion-message")
+            .querySelector("p").textContent =
+            `You knew ${this.known} words and marked ${this.practice} for practice.`;
 
-       document.getElementById("card-count").textContent =
-      `Card ${WORD_BANK.length} of ${WORD_BANK.length}`;
     }
-};
 
+};
