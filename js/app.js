@@ -8,7 +8,7 @@ const gameSection = document.getElementById("flashcard-game");
 const gamesSection = document.getElementById("games");
 
 
-// Start game
+// Start flashcard game
 
 startButton.addEventListener("click", () => {
 
@@ -21,7 +21,8 @@ startButton.addEventListener("click", () => {
     FlashcardGame.start();
 
     gameSection.scrollIntoView({
-        behavior: "smooth"
+        behavior: "smooth",
+        block: "start"
     });
 
 });
@@ -42,7 +43,7 @@ exitButton.addEventListener("click", () => {
 });
 
 
-// Reveal answer
+// Reveal English answer
 
 document.getElementById("reveal-answer")
     .addEventListener("click", () => {
@@ -52,7 +53,7 @@ document.getElementById("reveal-answer")
     });
 
 
-// Known answer
+// Known
 
 document.getElementById("known-btn")
     .addEventListener("click", () => {
@@ -72,7 +73,7 @@ document.getElementById("practice-btn")
     });
 
 
-// Restart game
+// Restart
 
 document.getElementById("restart-game")
     .addEventListener("click", () => {
@@ -84,7 +85,7 @@ document.getElementById("restart-game")
     });
 
 
-// Reset screen before a new round
+// Reset the interface
 
 function resetScreen() {
 
@@ -94,7 +95,13 @@ function resetScreen() {
     document.getElementById("card-inner")
         .classList.remove("is-flipped");
 
-    document.getElementById("progress-area")
+    document.querySelector(".deck-info")
+        .classList.remove("hidden");
+
+    document.querySelector(".progress-track")
+        .classList.remove("hidden");
+
+    document.querySelector(".stats")
         .classList.remove("hidden");
 
     document.getElementById("completion-message")
