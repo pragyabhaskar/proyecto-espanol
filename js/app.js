@@ -1,6 +1,8 @@
 
 const gameSection = document.getElementById("flashcard-game");
+const gamesSection = document.getElementById("games");
 
+const startButton = document.getElementById("start-flashcards");
 const exitButton = document.getElementById("exit-game");
 const hintButton = document.getElementById("hint-button");
 
@@ -16,72 +18,96 @@ const wrongButton = document.getElementById("wrong-button");
 const restartButton = document.getElementById("restart-game");
 
 
-// INITIALISE GAME.
+// OPEN GAME
 
-FlashcardGame.start();
+startButton.addEventListener("click", () => {
 
+    gamesSection.classList.add("hidden");
 
-// EXIT GAME.
+    gameSection.classList.remove("hidden", "finished");
 
-exitButton.addEventListener("click", () => {
+    document.getElementById("completion-message")
+        .classList.add("hidden");
 
-    if (confirm("Exit your vocabulary deck?")) {
-        window.location.href = "#";
-    }
+    FlashcardGame.start();
+
+    gameSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
 });
 
 
-// HINT.
+// EXIT GAME
+
+exitButton.addEventListener("click", () => {
+
+    gameSection.classList.add("hidden", "finished");
+
+    document.getElementById("completion-message")
+        .classList.add("hidden");
+
+    gamesSection.classList.remove("hidden");
+
+    gamesSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+});
+
+
+// SHOW / HIDE ENGLISH HINT
 
 hintButton.addEventListener("click", () => {
     FlashcardGame.toggleHint();
 });
 
 
-// PREVIOUS.
+// PREVIOUS CARD
 
 previousButton.addEventListener("click", () => {
     FlashcardGame.previous();
 });
 
 
-// NEXT.
+// NEXT CARD
 
 nextButton.addEventListener("click", () => {
     FlashcardGame.next();
 });
 
 
-// DRAW FROM STOCK.
+// DRAW FROM STOCK DECK
 
 stockPile.addEventListener("click", () => {
     FlashcardGame.draw();
 });
 
 
-// CLICK ACTIVE CARD TO DRAW NEXT.
+// CLICK CURRENT CARD TO DRAW NEXT
 
 playingCard.addEventListener("click", () => {
     FlashcardGame.draw();
 });
 
 
-// SORT INTO GOT IT.
+// SORT: GOT IT
 
 rightButton.addEventListener("click", () => {
     FlashcardGame.sort("known");
 });
 
 
-// SORT INTO NEEDS PRACTICE.
+// SORT: NEEDS PRACTICE
 
 wrongButton.addEventListener("click", () => {
     FlashcardGame.sort("practice");
 });
 
 
-// RESTART GAME.
+// RESTART DECK
 
 restartButton.addEventListener("click", () => {
 
@@ -92,9 +118,9 @@ restartButton.addEventListener("click", () => {
 
     FlashcardGame.start();
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    gameSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
 
 });
