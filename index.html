@@ -17,15 +17,22 @@
 
 <body>
 
+    <!-- NAVIGATION -->
+
     <header class="navbar">
-        <a href="#" class="logo">proyecto<span>español.</span></a>
+
+        <a href="#" class="logo">
+            proyecto<span>español.</span>
+        </a>
 
         <nav>
             <a href="#home">Home</a>
             <a href="#games">Games</a>
             <a href="#about">About</a>
         </nav>
+
     </header>
+
 
     <main>
 
@@ -54,10 +61,19 @@
 
             </div>
 
+
             <div class="hero-decoration">
-                <div class="floating-word">¡Hola!</div>
-                <div class="floating-note">¡Aprendamos!</div>
+
                 <div class="decoration-circle">✿</div>
+
+                <div class="floating-card floating-card-back"></div>
+
+                <div class="floating-card floating-card-front">
+                    <span>ESPAÑOL</span>
+                    <strong>Mariposa</strong>
+                    <small>Butterfly</small>
+                </div>
+
             </div>
 
         </section>
@@ -76,6 +92,7 @@
                 <p>Choose a little game and start revising.</p>
 
             </div>
+
 
             <div class="game-grid">
 
@@ -158,11 +175,13 @@
             <div class="game-header">
 
                 <div>
+
                     <p class="eyebrow">GAME 01 · VOCABULARY</p>
 
                     <h2>Vocabulary Flashcards</h2>
 
-                    <p>Think first. Reveal afterwards.</p>
+                    <p>Think first. Flip afterwards.</p>
+
                 </div>
 
                 <button id="exit-game" class="exit-btn">
@@ -172,77 +191,115 @@
             </div>
 
 
+            <!-- DECK INFORMATION -->
+
+            <div class="deck-info">
+
+                <span id="card-count">01 / 20</span>
+
+                <span id="remaining-count">20 cards left</span>
+
+            </div>
+
+
             <!-- PROGRESS -->
 
-            <div class="progress-area" id="progress-area">
-
-                <div class="progress-info">
-
-                    <span id="card-count">Card 1 of 20</span>
-
-                    <span id="remaining-count">20 remaining</span>
-
-                </div>
-
-                <div class="progress-track">
-
-                    <div id="progress-bar"></div>
-
-                </div>
-
+            <div class="progress-track">
+                <div id="progress-bar"></div>
             </div>
 
 
             <!-- FLASHCARD DECK -->
 
-            <div class="flashcard" id="flashcard">
+            <div class="deck-area">
 
-                <div class="card-inner" id="card-inner">
+                <div class="flashcard" id="flashcard">
 
-                    <!-- FRONT: SPANISH -->
-
-                    <div class="card-face card-front">
-
-                        <span class="card-label">
-                            ESPAÑOL
-                        </span>
-
-                        <h2 id="spanish-word">Mariposa</h2>
-
-                        <p class="card-instruction">
-                            Do you know what this means?
-                        </p>
-
-                        <button id="reveal-answer" class="reveal-btn">
-                            Reveal meaning ↗
-                        </button>
-
-                    </div>
+                    <div class="card-inner" id="card-inner">
 
 
-                    <!-- BACK: ENGLISH -->
+                        <!-- FRONT: SPANISH WORD -->
 
-                    <div class="card-face card-back">
+                        <div class="card-face card-front">
 
-                        <span class="card-label">
-                            ENGLISH MEANING
-                        </span>
+                            <div class="card-top">
+                                <span>PROYECTO ESPAÑOL</span>
+                                <span>01</span>
+                            </div>
 
-                        <h2 id="english-word">Butterfly</h2>
+                            <div class="card-content">
 
-                        <p class="card-instruction">
-                            That's the translation!
-                        </p>
+                                <span class="card-label">
+                                    ESPAÑOL
+                                </span>
 
-                        <div class="rating-buttons">
+                                <h2 id="spanish-word">
+                                    Mariposa
+                                </h2>
 
-                            <button id="known-btn" class="known-btn">
-                                ✓ I knew it
-                            </button>
+                                <p class="card-instruction">
+                                    What's the meaning?
+                                </p>
 
-                            <button id="practice-btn" class="practice-btn">
-                                ↻ Needs practice
-                            </button>
+                            </div>
+
+                            <div class="card-bottom">
+
+                                <button id="reveal-answer" class="reveal-btn">
+                                    Show answer <span>↗</span>
+                                </button>
+
+                                <p>Think before you flip.</p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BACK: ENGLISH WORD -->
+
+                        <div class="card-face card-back">
+
+                            <div class="card-top">
+                                <span>PROYECTO ESPAÑOL</span>
+                                <span>01</span>
+                            </div>
+
+                            <div class="card-content">
+
+                                <span class="card-label">
+                                    ENGLISH MEANING
+                                </span>
+
+                                <h2 id="english-word">
+                                    Butterfly
+                                </h2>
+
+                                <p class="card-instruction">
+                                    ¡Muy bien!
+                                </p>
+
+                            </div>
+
+                            <div class="card-bottom">
+
+                                <p class="answer-question">
+                                    Did you remember it?
+                                </p>
+
+                                <div class="rating-buttons">
+
+                                    <button id="known-btn" class="known-btn">
+                                        ✓ I knew it
+                                    </button>
+
+                                    <button id="practice-btn" class="practice-btn">
+                                        ↻ Practise again
+                                    </button>
+
+                                </div>
+
+                            </div>
 
                         </div>
 
@@ -253,12 +310,12 @@
             </div>
 
 
-            <!-- STATISTICS -->
+            <!-- STATS -->
 
             <div class="stats">
 
                 <div class="stat-card">
-                    <span>✓</span>
+                    <span>☀</span>
                     <h3 id="known-count">0</h3>
                     <p>Known</p>
                 </div>
@@ -276,12 +333,28 @@
 
             <div id="completion-message" class="completion hidden">
 
-                <h2>¡Muy bien! 🎉</h2>
+                <div class="completion-icon">✿</div>
 
-                <p>You've completed this round.</p>
+                <h2>¡Muy bien!</h2>
+
+                <p>You've completed your vocabulary deck.</p>
+
+                <div class="completion-stats">
+
+                    <span>
+                        <strong id="final-known">0</strong>
+                        Known
+                    </span>
+
+                    <span>
+                        <strong id="final-practice">0</strong>
+                        Practise again
+                    </span>
+
+                </div>
 
                 <button id="restart-game" class="primary-btn">
-                    Shuffle and play again →
+                    Shuffle the deck →
                 </button>
 
             </div>
@@ -314,7 +387,7 @@
 
 
     <footer>
-        <p>Hecho con curiosidad ♡ · Proyecto Español</p>
+        Hecho con curiosidad ♡ · Proyecto Español
     </footer>
 
 </body>
