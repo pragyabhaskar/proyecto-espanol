@@ -1,24 +1,28 @@
 
 const WORD_BANK = [
-    { english: "Hello", spanish: "Hola" },
-    { english: "Goodbye", spanish: "Adiós" },
-    { english: "Thank you", spanish: "Gracias" },
-    { english: "Please", spanish: "Por favor" },
-    { english: "Water", spanish: "Agua" },
-    { english: "Food", spanish: "Comida" },
-    { english: "House", spanish: "Casa" },
-    { english: "Book", spanish: "Libro" },
-    { english: "Friend", spanish: "Amigo / Amiga" },
-    { english: "Family", spanish: "Familia" },
-    { english: "School", spanish: "Escuela" },
-    { english: "Beautiful", spanish: "Hermoso / Hermosa" },
-    { english: "Happy", spanish: "Feliz" },
-    { english: "Sad", spanish: "Triste" },
-    { english: "Love", spanish: "Amor" },
-    { english: "Morning", spanish: "Mañana" },
-    { english: "Night", spanish: "Noche" },
-    { english: "Today", spanish: "Hoy" },
-    { english: "Tomorrow", spanish: "Mañana" },
-    { english: "Learning", spanish: "Aprendizaje" }
+    
+const WORD_BANK = [
+    { spanish: "Mariposa", english: "Butterfly" },
+    { spanish: "Ventana", english: "Window" },
+    { spanish: "Sueño", english: "Dream" },
+    { spanish: "Estrella", english: "Star" },
+    { spanish: "Lluvia", english: "Rain" },
+    { spanish: "Amanecer", english: "Sunrise" },
+    { spanish: "Corazón", english: "Heart" },
+    { spanish: "Libertad", english: "Freedom" },
+    { spanish: "Sonrisa", english: "Smile" },
+    { spanish: "Cielo", english: "Sky" },
+    { spanish: "Flores", english: "Flowers" },
+    { spanish: "Espejo", english: "Mirror" },
+    { spanish: "Recuerdo", english: "Memory" },
+    { spanish: "Estudiar", english: "To study" },
+    { spanish: "Aprender", english: "To learn" },
+    { spanish: "Viajar", english: "To travel" },
+    { spanish: "Hermoso", english: "Beautiful" },
+    { spanish: "Desconocido", english: "Unknown" },
+    { spanish: "Esperanza", english: "Hope" },
+    { spanish: "Maravilloso", english: "Wonderful" }
+];
+
 ];
 
