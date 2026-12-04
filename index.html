@@ -1,13 +1,10 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Proyecto Español | Learn Spanish</title>
-
+    <title>Proyecto Español</title>
     <link rel="stylesheet" href="css/style.css">
 
     <script src="js/data.js" defer></script>
@@ -17,285 +14,196 @@
 
 <body>
 
-    <!-- NAVIGATION -->
+<header class="navbar">
+    <a href="#" class="logo">proyecto<span>español.</span></a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
 
-    <header class="navbar">
+<main>
 
-        <a href="#" class="logo">
-            proyecto<span>español.</span>
-        </a>
+    <section class="hero" id="home">
+        <div>
+            <p class="eyebrow">YOUR PERSONAL SPANISH SPACE</p>
+            <h1>Learn a little.<br><span>Every day.</span></h1>
+            <p class="hero-description">
+                A little less notebook revision, a little more learning by playing.
+            </p>
+            <a href="#games" class="primary-btn">Explore games →</a>
+        </div>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#games">Games</a>
-            <a href="#about">About</a>
-        </nav>
-
-    </header>
-
-
-    <main>
-
-        <!-- HERO -->
-
-        <section class="hero" id="home">
-
-            <div class="hero-content">
-
-                <p class="eyebrow">YOUR PERSONAL SPANISH SPACE</p>
-
-                <h1>
-                    Make learning<br>
-                    <span>un poquito</span> easier.
-                </h1>
-
-                <p class="hero-description">
-                    Forget boring revision notes.
-                    Learn Spanish through little games,
-                    random challenges and active recall.
-                </p>
-
-                <a href="#games" class="primary-btn">
-                    Explore games →
-                </a>
-
+        <div class="hero-art">
+            <div class="hero-card hero-card-back"></div>
+            <div class="hero-card hero-card-front">
+                <span>ESPAÑOL</span>
+                <strong>Mariposa</strong>
+                <small>✿</small>
             </div>
+        </div>
+    </section>
 
 
-            <div class="hero-decoration">
+    <section class="games-section" id="games">
+        <div class="section-heading">
+            <p class="eyebrow">PICK YOUR PRACTICE</p>
+            <h2>What shall we learn today?</h2>
+            <p>Choose a deck and start playing.</p>
+        </div>
 
-                <div class="decoration-circle">✿</div>
+        <div class="game-grid">
 
-                <div class="floating-card floating-card-back"></div>
-
-                <div class="floating-card floating-card-front">
-                    <span>ESPAÑOL</span>
-                    <strong>Mariposa</strong>
-                    <small>Butterfly</small>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- GAMES -->
-
-        <section class="games-section" id="games">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">PICK YOUR PRACTICE</p>
-
-                <h2>Learning, but make it fun.</h2>
-
-                <p>Choose a little game and start revising.</p>
-
-            </div>
-
-
-            <div class="game-grid">
-
-                <article class="game-card active-game">
-
-                    <div class="game-icon">🃏</div>
-
-                    <span class="game-tag">AVAILABLE NOW</span>
-
-                    <h3>Vocabulary Flashcards</h3>
-
-                    <p>
-                        Spanish words, English meanings.
-                        How many can you remember?
-                    </p>
-
-                    <button id="start-flashcards" class="card-btn">
-                        Start learning →
-                    </button>
-
-                </article>
-
-
-                <article class="game-card upcoming">
-
-                    <div class="game-icon">🧩</div>
-
-                    <span class="game-tag">COMING SOON</span>
-
-                    <h3>Sentence Builder</h3>
-
-                    <p>
-                        Arrange Spanish words and
-                        build meaningful sentences.
-                    </p>
-
-                </article>
-
-
-                <article class="game-card upcoming">
-
-                    <div class="game-icon">✏️</div>
-
-                    <span class="game-tag">COMING SOON</span>
-
-                    <h3>Fill in the Blanks</h3>
-
-                    <p>
-                        Complete sentences and
-                        practise Spanish grammar.
-                    </p>
-
-                </article>
-
-
-                <article class="game-card upcoming">
-
-                    <div class="game-icon">🔗</div>
-
-                    <span class="game-tag">COMING SOON</span>
-
-                    <h3>Word Matching</h3>
-
-                    <p>
-                        Connect Spanish vocabulary
-                        with its English meaning.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- FLASHCARD GAME -->
-
-        <section class="flashcard-section hidden" id="flashcard-game">
-
-            <div class="game-header">
-
-                <div>
-
-                    <p class="eyebrow">GAME 01 · VOCABULARY</p>
-
-                    <h2>Vocabulary Flashcards</h2>
-
-                    <p>Think first. Flip afterwards.</p>
-
-                </div>
-
-                <button id="exit-game" class="exit-btn">
-                    ✕ Exit
+            <article class="game-card active-game">
+                <div class="game-icon">🃏</div>
+                <span class="game-tag">AVAILABLE NOW</span>
+                <h3>Vocabulary Deck</h3>
+                <p>Flip through Spanish vocabulary cards and build your word bank.</p>
+                <button id="start-flashcards" class="card-btn">
+                    Open deck →
                 </button>
+            </article>
 
+            <article class="game-card upcoming">
+                <div class="game-icon">🧩</div>
+                <span class="game-tag">COMING SOON</span>
+                <h3>Sentence Builder</h3>
+                <p>Arrange words to create Spanish sentences.</p>
+            </article>
+
+            <article class="game-card upcoming">
+                <div class="game-icon">✏️</div>
+                <span class="game-tag">COMING SOON</span>
+                <h3>Fill in the Blanks</h3>
+                <p>Complete sentences and practise grammar.</p>
+            </article>
+
+            <article class="game-card upcoming">
+                <div class="game-icon">🔗</div>
+                <span class="game-tag">COMING SOON</span>
+                <h3>Word Matching</h3>
+                <p>Match Spanish vocabulary with English meanings.</p>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- VOCABULARY GAME -->
+
+    <section class="game-section hidden" id="flashcard-game">
+
+        <div class="game-heading">
+            <div>
+                <p class="eyebrow">GAME 01 / VOCABULARY</p>
+                <h2>The word deck.</h2>
+                <p>Pick a card. Think. Then check your answer.</p>
             </div>
 
+            <button id="exit-game" class="exit-btn">✕ Exit</button>
+        </div>
 
-            <!-- DECK INFORMATION -->
 
-            <div class="deck-info">
+        <!-- PROGRESS -->
 
+        <div class="progress-area">
+            <div class="progress-text">
                 <span id="card-count">01 / 20</span>
-
-                <span id="remaining-count">20 cards left</span>
-
+                <span id="remaining-count">20 cards remaining</span>
             </div>
-
-
-            <!-- PROGRESS -->
-
             <div class="progress-track">
                 <div id="progress-bar"></div>
             </div>
+        </div>
 
 
-            <!-- FLASHCARD DECK -->
+        <!-- SOLITAIRE STYLE TABLE -->
 
-            <div class="deck-area">
+        <div class="game-table">
 
-                <div class="flashcard" id="flashcard">
+            <div class="deck-layout">
 
-                    <div class="card-inner" id="card-inner">
+                <!-- STOCK PILE -->
 
+                <div class="pile-column">
+                    <span class="pile-label">YOUR DECK</span>
 
-                        <!-- FRONT: SPANISH WORD -->
-
-                        <div class="card-face card-front">
-
-                            <div class="card-top">
-                                <span>PROYECTO ESPAÑOL</span>
-                                <span>01</span>
-                            </div>
-
-                            <div class="card-content">
-
-                                <span class="card-label">
-                                    ESPAÑOL
-                                </span>
-
-                                <h2 id="spanish-word">
-                                    Mariposa
-                                </h2>
-
-                                <p class="card-instruction">
-                                    What's the meaning?
-                                </p>
-
-                            </div>
-
-                            <div class="card-bottom">
-
-                                <button id="reveal-answer" class="reveal-btn">
-                                    Show answer <span>↗</span>
-                                </button>
-
-                                <p>Think before you flip.</p>
-
-                            </div>
-
+                    <div class="stock-pile" id="stock-pile">
+                        <div class="stock-card stock-card-one"></div>
+                        <div class="stock-card stock-card-two"></div>
+                        <div class="stock-card stock-card-top">
+                            <span>✿</span>
+                            <small>ESPAÑOL</small>
                         </div>
+                    </div>
+
+                    <span class="pile-count" id="stock-count">20 cards</span>
+                </div>
 
 
-                        <!-- BACK: ENGLISH WORD -->
+                <!-- CURRENT CARD -->
 
-                        <div class="card-face card-back">
+                <div class="current-column">
 
-                            <div class="card-top">
-                                <span>PROYECTO ESPAÑOL</span>
-                                <span>01</span>
-                            </div>
+                    <span class="current-label">NOW PLAYING</span>
 
-                            <div class="card-content">
+                    <div class="current-card-wrap" id="current-card-wrap">
 
-                                <span class="card-label">
-                                    ENGLISH MEANING
-                                </span>
+                        <div class="playing-card" id="playing-card">
 
-                                <h2 id="english-word">
-                                    Butterfly
-                                </h2>
+                            <div class="playing-card-inner">
 
-                                <p class="card-instruction">
-                                    ¡Muy bien!
-                                </p>
+                                <!-- FRONT -->
 
-                            </div>
+                                <div class="playing-card-face playing-card-front">
 
-                            <div class="card-bottom">
+                                    <div class="playing-card-top">
+                                        <span>✿</span>
+                                        <span>ESPAÑOL</span>
+                                        <span>✿</span>
+                                    </div>
 
-                                <p class="answer-question">
-                                    Did you remember it?
-                                </p>
+                                    <div class="playing-card-content">
+                                        <span class="word-category" id="word-category">
+                                            VOCABULARY
+                                        </span>
 
-                                <div class="rating-buttons">
+                                        <h2 id="spanish-word">Mariposa</h2>
 
-                                    <button id="known-btn" class="known-btn">
-                                        ✓ I knew it
-                                    </button>
+                                        <span class="word-decoration">✳</span>
+                                    </div>
 
-                                    <button id="practice-btn" class="practice-btn">
-                                        ↻ Practise again
-                                    </button>
+                                    <div class="playing-card-bottom">
+                                        <span>PROYECTO ESPAÑOL</span>
+                                        <span id="card-number">01</span>
+                                    </div>
+
+                                </div>
+
+
+                                <!-- BACK -->
+
+                                <div class="playing-card-face playing-card-back">
+
+                                    <div class="playing-card-top">
+                                        <span>✿</span>
+                                        <span>TRANSLATION</span>
+                                        <span>✿</span>
+                                    </div>
+
+                                    <div class="playing-card-content">
+                                        <span class="word-category">ENGLISH MEANING</span>
+
+                                        <h2 id="english-word">Butterfly</h2>
+
+                                        <span class="word-decoration">✳</span>
+                                    </div>
+
+                                    <div class="playing-card-bottom">
+                                        <span>¡MUY BIEN!</span>
+                                        <span>✿</span>
+                                    </div>
 
                                 </div>
 
@@ -305,90 +213,135 @@
 
                     </div>
 
+                    <span class="card-instruction" id="card-instruction">
+                        Your next Spanish word awaits.
+                    </span>
+
+                </div>
+
+
+                <!-- SORTING PILES -->
+
+                <div class="sorting-column">
+
+                    <div class="sorting-pile">
+
+                        <span class="pile-label">I KNEW IT</span>
+
+                        <div class="sorting-box known-box" id="known-pile">
+                            <span class="pile-symbol">✓</span>
+                            <span class="pile-number" id="known-count">0</span>
+                        </div>
+
+                    </div>
+
+                    <div class="sorting-pile">
+
+                        <span class="pile-label">PRACTISE</span>
+
+                        <div class="sorting-box practice-box" id="practice-pile">
+                            <span class="pile-symbol">↻</span>
+                            <span class="pile-number" id="practice-count">0</span>
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
 
 
-            <!-- STATS -->
+            <!-- HINT -->
 
-            <div class="stats">
+            <div class="hint-area">
 
-                <div class="stat-card">
-                    <span>☀</span>
-                    <h3 id="known-count">0</h3>
-                    <p>Known</p>
-                </div>
+                <button id="hint-button" class="hint-button">
+                    <span>✦</span> Show hint
+                </button>
 
-                <div class="stat-card">
-                    <span>↻</span>
-                    <h3 id="practice-count">0</h3>
-                    <p>Needs practice</p>
+                <div class="hint-content hidden" id="hint-content">
+                    <span>ENGLISH MEANING</span>
+                    <p id="hint-text">Butterfly</p>
                 </div>
 
             </div>
 
 
-            <!-- COMPLETION -->
+            <!-- CONTROLS -->
 
-            <div id="completion-message" class="completion hidden">
+            <div class="game-controls">
 
-                <div class="completion-icon">✿</div>
+                <button id="previous-card" class="nav-card-btn">
+                    ← Previous
+                </button>
 
-                <h2>¡Muy bien!</h2>
+                <div class="sorting-controls">
+                    <button id="wrong-button" class="sort-btn wrong-btn">
+                        ↻ Needs practice
+                    </button>
 
-                <p>You've completed your vocabulary deck.</p>
-
-                <div class="completion-stats">
-
-                    <span>
-                        <strong id="final-known">0</strong>
-                        Known
-                    </span>
-
-                    <span>
-                        <strong id="final-practice">0</strong>
-                        Practise again
-                    </span>
-
+                    <button id="right-button" class="sort-btn right-btn">
+                        ✓ Got it
+                    </button>
                 </div>
 
-                <button id="restart-game" class="primary-btn">
-                    Shuffle the deck →
+                <button id="next-card" class="nav-card-btn next-btn">
+                    Next →
                 </button>
 
             </div>
 
-        </section>
-
-
-        <!-- ABOUT -->
-
-        <section class="about-section" id="about">
-
-            <p class="eyebrow">WHY THIS EXISTS</p>
-
-            <h2>Learning should feel like discovery.</h2>
-
-            <p>
-                Proyecto Español started as a personal attempt
-                to make Spanish revision more interactive.
-
-                Instead of repeatedly writing vocabulary in notebooks,
-                I wanted a space where I could practise,
-                test my memory and learn through games.
-
-                Built alongside my own Spanish-learning journey.
+            <p class="keyboard-note">
+                Sort your cards into the two piles. Use Previous and Next to revisit words.
             </p>
 
-        </section>
-
-    </main>
+        </div>
 
 
-    <footer>
-        Hecho con curiosidad ♡ · Proyecto Español
-    </footer>
+        <!-- COMPLETION -->
+
+        <div class="completion hidden" id="completion-message">
+            <span class="completion-flower">✿</span>
+            <p class="eyebrow">DECK COMPLETE</p>
+            <h2>¡Muy bien!</h2>
+            <p>You've gone through the whole vocabulary deck.</p>
+
+            <div class="final-scores">
+                <div>
+                    <strong id="final-known">0</strong>
+                    <span>Got it</span>
+                </div>
+                <div>
+                    <strong id="final-practice">0</strong>
+                    <span>Needs practice</span>
+                </div>
+            </div>
+
+            <button id="restart-game" class="primary-btn">
+                Shuffle and play again →
+            </button>
+        </div>
+
+    </section>
+
+
+    <section class="about-section" id="about">
+        <p class="eyebrow">WHY THIS EXISTS</p>
+        <h2>Learning should feel like discovery.</h2>
+        <p>
+            Proyecto Español began as a personal learning project.
+            I was tired of repeatedly writing Spanish vocabulary
+            in notebooks, so I decided to build my own revision
+            space using interactive cards and learning games.
+            Made alongside my Spanish-learning journey.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Hecho con curiosidad ♡ · Proyecto Español
+</footer>
 
 </body>
 </html>
