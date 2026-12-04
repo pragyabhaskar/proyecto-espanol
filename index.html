@@ -1,1 +1,241 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Proyecto Español | Learn Spanish</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/data.js" defer></script>
+    <script src="js/games/flashcards.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">proyecto<span>español.</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#games">Games</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR PERSONAL SPANISH SPACE</p>
+
+                <h1>Make learning<br>
+                    <span>un poquito</span> easier.
+                </h1>
+
+                <p class="hero-description">
+                    Forget boring revision notes.
+                    Learn Spanish through little games,
+                    random challenges and active recall.
+                </p>
+
+                <a href="#games" class="primary-btn">
+                    Explore games →
+                </a>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="floating-word">Hola!</div>
+                <div class="floating-note">¡Aprendamos!</div>
+                <div class="decoration-circle">✿</div>
+            </div>
+        </section>
+
+
+        <section class="games-section" id="games">
+
+            <div class="section-heading">
+                <p class="eyebrow">PICK YOUR PRACTICE</p>
+                <h2>Learning, but make it fun.</h2>
+                <p>Choose a little game and start revising.</p>
+            </div>
+
+            <div class="game-grid">
+
+                <article class="game-card active-game">
+                    <div class="game-icon">🃏</div>
+
+                    <span class="game-tag">AVAILABLE NOW</span>
+
+                    <h3>Vocabulary Flashcards</h3>
+
+                    <p>
+                        English words, Spanish answers.
+                        How many can you remember?
+                    </p>
+
+                    <button id="start-flashcards" class="card-btn">
+                        Start learning →
+                    </button>
+                </article>
+
+
+                <article class="game-card upcoming">
+                    <div class="game-icon">🧩</div>
+
+                    <span class="game-tag">COMING SOON</span>
+
+                    <h3>Sentence Builder</h3>
+
+                    <p>
+                        Arrange Spanish words and
+                        build meaningful sentences.
+                    </p>
+                </article>
+
+
+                <article class="game-card upcoming">
+                    <div class="game-icon">✏️</div>
+
+                    <span class="game-tag">COMING SOON</span>
+
+                    <h3>Fill in the Blanks</h3>
+
+                    <p>
+                        Complete sentences and
+                        practise Spanish grammar.
+                    </p>
+                </article>
+
+
+                <article class="game-card upcoming">
+                    <div class="game-icon">🔗</div>
+
+                    <span class="game-tag">COMING SOON</span>
+
+                    <h3>Word Matching</h3>
+
+                    <p>
+                        Connect Spanish vocabulary
+                        with its English meaning.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <section class="flashcard-section hidden" id="flashcard-game">
+
+            <div class="game-header">
+                <div>
+                    <p class="eyebrow">GAME 01</p>
+                    <h2>Vocabulary Flashcards</h2>
+                    <p>Think first. Reveal afterwards.</p>
+                </div>
+
+                <button id="exit-game" class="exit-btn">
+                    ✕ Exit
+                </button>
+            </div>
+
+
+            <div class="progress-area">
+                <div class="progress-info">
+                    <span id="card-count">Card 1</span>
+                    <span id="remaining-count">0 remaining</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+
+
+            <div class="flashcard">
+
+                <span class="card-label">TRANSLATE INTO SPANISH</span>
+
+                <p class="card-instruction">
+                    What is the Spanish word for...
+                </p>
+
+                <h2 id="english-word">Hola</h2>
+
+                <div id="answer-area" class="answer-area hidden">
+                    <div class="answer-divider"></div>
+                    <p class="answer-label">SPANISH TRANSLATION</p>
+                    <h2 id="spanish-word">Hola</h2>
+                </div>
+
+                <button id="reveal-answer" class="primary-btn reveal-btn">
+                    Reveal Answer
+                </button>
+
+                <div id="rating-buttons" class="rating-buttons hidden">
+
+                    <button id="known-btn" class="known-btn">
+                        ✓ I knew it
+                    </button>
+
+                    <button id="practice-btn" class="practice-btn">
+                        ↻ Need practice
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <span>✓</span>
+                    <h3 id="known-count">0</h3>
+                    <p>Known</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>↻</span>
+                    <h3 id="practice-count">0</h3>
+                    <p>Practice</p>
+                </div>
+
+            </div>
+
+            <div id="completion-message" class="completion hidden">
+                <h2>¡Muy bien! 🎉</h2>
+                <p>You've completed this round.</p>
+                <button id="restart-game" class="primary-btn">
+                    Play again →
+                </button>
+            </div>
+
+        </section>
+
+
+        <section class="about-section" id="about">
+            <p class="eyebrow">WHY THIS EXISTS</p>
+            <h2>Learning should feel like discovery.</h2>
+
+            <p>
+                Proyecto Español started as a personal attempt
+                to make Spanish revision more interactive.
+                Instead of repeatedly writing vocabulary in notebooks,
+                I wanted a space where I could practise,
+                test my memory and learn through games.
+            </p>
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Hecho con curiosidad ♡ · Proyecto Español</p>
+    </footer>
+
+</body>
+</html>
+
