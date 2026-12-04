@@ -155,39 +155,60 @@
             </div>
 
 
-            <div class="flashcard">
+            
+<div class="flashcard" id="flashcard">
 
-                <span class="card-label">TRANSLATE INTO SPANISH</span>
+    <div class="card-inner" id="card-inner">
 
-                <p class="card-instruction">
-                    What is the Spanish word for...
-                </p>
+        <!-- FRONT: SPANISH -->
 
-                <h2 id="english-word">Hola</h2>
+        <div class="card-face card-front">
 
-                <div id="answer-area" class="answer-area hidden">
-                    <div class="answer-divider"></div>
-                    <p class="answer-label">SPANISH TRANSLATION</p>
-                    <h2 id="spanish-word">Hola</h2>
-                </div>
+            <span class="card-label">ESPAÑOL</span>
 
-                <button id="reveal-answer" class="primary-btn reveal-btn">
-                    Reveal Answer
+            <h2 id="spanish-word">Mariposa</h2>
+
+            <p class="card-instruction">
+                Do you know what this means?
+            </p>
+
+            <button id="reveal-answer" class="reveal-btn">
+                Reveal meaning ↗
+            </button>
+
+        </div>
+
+
+        <!-- BACK: ENGLISH -->
+
+        <div class="card-face card-back">
+
+            <span class="card-label">ENGLISH MEANING</span>
+
+            <h2 id="english-word">Butterfly</h2>
+
+            <p class="card-instruction">
+                That's the translation!
+            </p>
+
+            <div class="rating-buttons">
+
+                <button id="known-btn" class="known-btn">
+                    ✓ I knew it
                 </button>
 
-                <div id="rating-buttons" class="rating-buttons hidden">
-
-                    <button id="known-btn" class="known-btn">
-                        ✓ I knew it
-                    </button>
-
-                    <button id="practice-btn" class="practice-btn">
-                        ↻ Need practice
-                    </button>
-
-                </div>
+                <button id="practice-btn" class="practice-btn">
+                    ↻ Practise again
+                </button>
 
             </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 
             <div class="stats">
 
