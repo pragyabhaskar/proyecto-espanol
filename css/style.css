@@ -988,6 +988,23 @@ footer {
         height: 295px;
     }
 
+    /* Hide the table when the deck is complete */
+
+.game-section.finished .game-table,
+.game-section.finished .progress-area {
+    display: none;
+}
+
+/* Make the active card feel clickable */
+
+.playing-card {
+    cursor: pointer;
+}
+
+.playing-card-face {
+    user-select: none;
+}
+
     .game-table {
         padding: 25px 9px;
     }
